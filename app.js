@@ -30,6 +30,19 @@
     return null;
   }
 
+  function getEventos() {
+    if (window.PHOTO_EVENTOS && window.PHOTO_EVENTOS.length) return window.PHOTO_EVENTOS;
+    if (window.PHOTO_EV && window.PHOTO_EV.length) {
+      return [{ id: "evento-1", nombre: "Evento 1", fotos: window.PHOTO_EV }];
+    }
+    return [];
+  }
+  function eventoById(id) {
+    var list = getEventos();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
   /* ---------- image loading ---------- */
   var imgCache = {};
   function probe(src) {
@@ -125,7 +138,54 @@
     '</div>';
   }
 
+  function pageEventos(cat, gray) {
+    var waMsg = "Hola " + (C.nombre || "").split(" ")[0] + ", vi tu sitio y me interesa una sesión de fotos (Eventos). ¿Me das más información?";
+    return '<div class="page session ' + (gray ? "theme-gray" : "theme-dark") + '">' +
+      '<div class="wrap">' +
+        '<a class="back-home" href="#/inicio">← Volver al inicio</a>' +
+        '<div class="session-head">' +
+          '<div>' +
+            '<span class="eyebrow">Tipo de sesión</span>' +
+            '<h2>' + esc(cat.nombre) + '</h2>' +
+            '<p class="session-desc">' + esc(cat.desc) + '</p>' +
+          '</div>' +
+          '<span class="session-count" id="count-eventos"></span>' +
+        '</div>' +
+        '<div class="session-actions">' +
+          '<a class="btn ' + (gray ? "btn-dark" : "btn-primary") + '" target="_blank" rel="noopener" href="' + waLink(waMsg) + '">Pedir precio por WhatsApp</a>' +
+        '</div>' +
+        '<div class="albums" id="albums" style="margin-top:30px"></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function pageEvento(ev) {
+    var waMsg = "Hola " + (C.nombre || "").split(" ")[0] + ", vi tu sitio y me interesa una sesión de fotos (Eventos: " + ev.nombre + "). ¿Me das más información?";
+    return '<div class="page session theme-dark">' +
+      '<div class="wrap">' +
+        '<a class="back-home" href="#/eventos">← Volver a Eventos</a>' +
+        '<div class="session-head">' +
+          '<div>' +
+            '<span class="eyebrow">Evento</span>' +
+            '<h2>' + esc(ev.nombre) + '</h2>' +
+            (ev.desc ? '<p class="session-desc">' + esc(ev.desc) + '</p>' : '') +
+          '</div>' +
+          '<span class="session-count">' + ev.fotos.length + (ev.fotos.length === 1 ? " foto" : " fotos") + '</span>' +
+        '</div>' +
+        '<div class="session-actions">' +
+          '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + waLink(waMsg) + '">Pedir precio por WhatsApp</a>' +
+        '</div>' +
+        '<div class="gallery" id="eventoGallery" data-evento="' + esc(ev.id) + '" style="margin-top:30px"></div>' +
+        '<div class="session-nav">' +
+          '<a href="#/eventos">← Todos los eventos</a>' +
+          '<a href="#/contacto">Escríbeme →</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
   function pageSession(cat) {
+    if (cat.slug === "eventos") return pageEventos(cat, CATS.indexOf(cat) % 2 === 1);
     var idx = CATS.indexOf(cat);
     var prev = CATS[(idx - 1 + CATS.length) % CATS.length];
     var next = CATS[(idx + 1) % CATS.length];
@@ -218,37 +278,65 @@
 
   /* ---------- gallery fill + lightbox ---------- */
   var currentImages = [];
+  function renderGallery(g, imgs, alt) {
+    currentImages = imgs;
+    var html = "";
+    if (imgs.length === 1) {
+      html = '<div class="shot shot-main" data-i="0"><img src="' + imgs[0] + '" alt="' + esc(alt) + '"></div>';
+      g.className = "gallery single";
+    } else {
+      var rest = imgs.slice(1);
+      html = '<div class="shot shot-main" data-i="0"><img src="' + imgs[0] + '" alt="' + esc(alt) + '"></div>' +
+        '<div class="shot-stack">' + rest.map(function (src, k) {
+          return '<div class="shot" data-i="' + (k + 1) + '"><img src="' + src + '" alt="' + esc(alt) + '"></div>';
+        }).join("") + '</div>';
+      g.className = "gallery" + (rest.length === 1 ? " grid3" : "");
+    }
+    g.innerHTML = html;
+    Array.prototype.forEach.call(g.querySelectorAll(".shot"), function (el) {
+      el.addEventListener("click", function () {
+        openLightbox(parseInt(el.getAttribute("data-i"), 10));
+      });
+    });
+  }
+
   function setupGallery() {
     var g = document.getElementById("gallery-productos") || document.querySelector(".gallery[data-slug]");
     if (!g) return;
     var slug = g.getAttribute("data-slug");
     var cat = catBySlug(slug);
-    var pre = (slug === "eventos" && window.PHOTO_EV && window.PHOTO_EV.length) ? Promise.resolve(window.PHOTO_EV) : loadFolder(slug, 30);
-    pre.then(function (imgs) {
+    loadFolder(slug, 30).then(function (imgs) {
       if (imgs.length === 0) return;
-      currentImages = imgs;
       var count = document.getElementById("count-" + slug);
       if (count) count.textContent = imgs.length + (imgs.length === 1 ? " foto" : " fotos");
-      var html = "";
-      if (imgs.length === 1) {
-        html = '<div class="shot shot-main" data-i="0"><img src="' + imgs[0] + '" alt="' + esc(cat.nombre) + '"></div>';
-        g.className = "gallery single";
-      } else {
-        var rest = imgs.slice(1);
-        var mainCount = rest.length <= 1 ? 1 : 1;
-        html = '<div class="shot shot-main" data-i="0"><img src="' + imgs[0] + '" alt="' + esc(cat.nombre) + '"></div>' +
-          '<div class="shot-stack">' + rest.map(function (src, k) {
-            return '<div class="shot" data-i="' + (k + 1) + '"><img src="' + src + '" alt="' + esc(cat.nombre) + '"></div>';
-          }).join("") + '</div>';
-        g.className = "gallery" + (rest.length === 1 ? " grid3" : "");
-      }
-      g.innerHTML = html;
-      Array.prototype.forEach.call(g.querySelectorAll(".shot"), function (el) {
-        el.addEventListener("click", function () {
-          openLightbox(parseInt(el.getAttribute("data-i"), 10));
-        });
-      });
+      renderGallery(g, imgs, cat.nombre);
     });
+  }
+
+  function setupAlbums() {
+    var box = document.getElementById("albums");
+    if (!box) return;
+    var evs = getEventos();
+    var count = document.getElementById("count-eventos");
+    if (count && evs.length) count.textContent = evs.length + (evs.length === 1 ? " evento" : " eventos");
+    if (!evs.length) {
+      box.innerHTML = '<div class="album-empty">' + placeholder("Eventos", "images/eventos/") + '</div>';
+      return;
+    }
+    box.innerHTML = evs.map(function (ev) {
+      return '<a class="album" href="#/evento/' + esc(ev.id) + '">' +
+        '<div class="album-cover"><img src="' + ev.fotos[0] + '" alt="' + esc(ev.nombre) + '" loading="lazy"></div>' +
+        '<div class="album-info"><b>' + esc(ev.nombre) + '</b><span>' + ev.fotos.length + (ev.fotos.length === 1 ? " foto" : " fotos") + ' · Ver evento →</span></div>' +
+      '</a>';
+    }).join("");
+  }
+
+  function setupEvento(id) {
+    var g = document.getElementById("eventoGallery");
+    if (!g) return;
+    var ev = eventoById(id);
+    if (!ev) { location.hash = "#/eventos"; return; }
+    renderGallery(g, ev.fotos, ev.nombre);
   }
 
   function setupPhotos() {
@@ -349,10 +437,16 @@
       app.innerHTML = pageHome();
       buildChrome("inicio");
       setupPhotos();
+    } else if (slug.indexOf("evento/") === 0) {
+      var ev = eventoById(slug.slice(7));
+      if (!ev) { location.hash = "#/eventos"; return; }
+      app.innerHTML = pageEvento(ev);
+      buildChrome("eventos");
+      setupEvento(ev.id);
     } else if (cat) {
       app.innerHTML = pageSession(cat);
       buildChrome(cat.slug);
-      setupGallery();
+      if (cat.slug === "eventos") setupAlbums(); else setupGallery();
     } else if (slug === "sobre-mi") {
       app.innerHTML = pageAbout();
       buildChrome("sobre-mi");
@@ -366,7 +460,8 @@
       return;
     }
     window.scrollTo(0, 0);
-    document.title = (cat ? cat.nombre + " · " : slug === "sobre-mi" ? "Quién soy · " : slug === "contacto" ? "Escríbeme · " : "") + (C.nombre || "Fotógrafo profesional");
+    var evNow = slug.indexOf("evento/") === 0 ? eventoById(slug.slice(7)) : null;
+    document.title = (evNow ? evNow.nombre + " · " : cat ? cat.nombre + " · " : slug === "sobre-mi" ? "Quién soy · " : slug === "contacto" ? "Escríbeme · " : "") + (C.nombre || "Fotógrafo profesional");
   }
   window.addEventListener("hashchange", route);
   route();
