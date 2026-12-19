@@ -1,0 +1,69 @@
+IKER SANTIAGO · FOTÓGRAFO
+Sitio web profesional para publicar en Netlify con tu dominio ikersantiago.com
+
+===========================================================
+1) CÓMO PUBLICARLO (5 MINUTOS)
+===========================================================
+
+Opción A · Con la herramienta incluida (recomendada)
+1. Abre 1-PREPARAR-MI-SITIO.html con doble clic en tu computadora.
+2. Revisa tus datos (nombre, WhatsApp, descripción, "Sobre mí") y cambia lo que quieras.
+3. Elige tus fotos para portada, "Sobre mí" y cada tipo de sesión.
+   La herramienta las reduce, las convierte a JPG y las nombra 1.jpg, 2.jpg...
+4. Pulsa "Crear mi sitio". Se descarga un archivo .zip.
+5. Descomprime ese .zip (clic derecho → Extraer todo).
+6. Entra a https://app.netlify.com/drop y arrastra la carpeta completa.
+   En unos segundos tu sitio queda publicado.
+
+Opción B · A mano
+1. Mete tus fotos en la carpeta images/:
+   - images/portada.jpg  (foto principal de la portada)
+   - images/sobre-mi.jpg (tu foto en "Quién soy")
+   - images/productos/1.jpg, 2.jpg, 3.jpg...
+   - images/retratos/, images/redes/, images/eventos/, images/moda/,
+     images/espacios/, images/stock/ (mismos nombres 1.jpg, 2.jpg...)
+   Las fotos deben ser JPG, de unos 2000 px de lado mayor y menos de 500 KB.
+   Si una categoría no tiene fotos, el sitio muestra un marco de ejemplo.
+2. Entra a https://app.netlify.com/drop y arrastra esta carpeta completa.
+
+===========================================================
+2) TU DOMINIO: ikersantiago.com
+===========================================================
+1. En Netlify abre tu sitio → Domain management → Add a domain.
+2. Escribe ikersantiago.com y sigue las instrucciones.
+3. Netlify te dará los DNS (nameservers) o el registro que debes poner
+   en el lugar donde compraste el dominio (GoDaddy, Namecheap, etc.).
+   Si el dominio aún no está comprado, cómpralo primero en cualquier registrador.
+4. Espera la propagación (de minutos a unas horas). Netlify da el SSL (https) gratis.
+El sitio ya viene configurado con https://ikersantiago.com como dirección canónica.
+
+===========================================================
+3) FORMULARIO Y AVISOS A TU CORREO
+===========================================================
+El formulario "O déjame tus datos" envía a Netlify Forms y además abre WhatsApp
+con el mensaje listo. Los envíos se guardan en Netlify automáticamente.
+Para recibirlos en tu correo, actívalo UNA vez:
+1. Netlify → tu sitio → Forms → Submission notifications.
+2. Add notification → Email notification.
+3. Escribe tu correo y confirma el mensaje que Netlify te manda.
+Netlify no permite activar esto por código ni desde fuera de tu cuenta.
+
+===========================================================
+4) QUÉ INCLUYE EL SITIO
+===========================================================
+- Inicio con tu nombre, tu descripción corta, portada y botones.
+- Menú superior con Inicio, Quién soy, Escríbeme y las 7 secciones:
+  Productos, Retratos, Redes sociales, Eventos, Moda y marcas, Espacios y Fotos de stock.
+- Cada sección es su propia página (por botones), con galería y visor a pantalla completa.
+- Botón "Pedir precio por WhatsApp" en cada sección, con mensaje ya escrito.
+- "Quién soy" con tu historia, etiquetas y proceso en 3 pasos.
+- "Escríbeme" con WhatsApp, llamada, formulario y botón flotante de WhatsApp.
+- Diseño responsivo (se ve bien en celular y computadora), paleta cobre, negro y gris.
+- Listo para Google: título, descripción, Open Graph y dirección ikersantiago.com.
+
+===========================================================
+5) CONSEJO DE FOTOS
+===========================================================
+Sube primero fotos de Productos, Retratos y Redes sociales.
+En Eventos usa solo trabajos de día o al aire libre.
+Puedes cambiar cualquier dato de texto en config.js sin tocar el diseño.
