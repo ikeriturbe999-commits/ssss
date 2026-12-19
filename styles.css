@@ -349,3 +349,6 @@ p{margin:0}
 @media (max-width:560px){
   .albums{grid-template-columns:1fr}
 }
+
+.album-lugar{font-style:normal;font-size:13.5px;color:#A9A49C;margin-bottom:2px}
+.session.theme-gray .album-lugar{color:#5A554E}
