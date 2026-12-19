@@ -223,7 +223,7 @@
     if (!g) return;
     var slug = g.getAttribute("data-slug");
     var cat = catBySlug(slug);
-    loadFolder(slug, 12).then(function (imgs) {
+    loadFolder(slug, 30).then(function (imgs) {
       if (imgs.length === 0) return;
       currentImages = imgs;
       var count = document.getElementById("count-" + slug);
