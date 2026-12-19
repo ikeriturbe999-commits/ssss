@@ -223,7 +223,8 @@
     if (!g) return;
     var slug = g.getAttribute("data-slug");
     var cat = catBySlug(slug);
-    loadFolder(slug, 30).then(function (imgs) {
+    var pre = (slug === "eventos" && window.PHOTO_EV && window.PHOTO_EV.length) ? Promise.resolve(window.PHOTO_EV) : loadFolder(slug, 30);
+    pre.then(function (imgs) {
       if (imgs.length === 0) return;
       currentImages = imgs;
       var count = document.getElementById("count-" + slug);
