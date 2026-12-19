@@ -6,7 +6,7 @@
     { slug: "productos", nombre: "Productos", nav: "Productos", desc: "Fotos de tus productos para vender más, listas para tu tienda o redes." },
     { slug: "retratos", nombre: "Retratos", nav: "Retratos", desc: "Retratos naturales para tu perfil, tu marca personal o un recuerdo." },
     { slug: "redes", nombre: "Redes sociales", nav: "Redes sociales", desc: "Contenido para tus redes: fotos que llaman la atención y te hacen crecer." },
-    { slug: "eventos", nombre: "Eventos", nav: "Eventos", desc: "Eventos de día o al aire libre: bodas, fiestas y celebraciones." },
+    { slug: "eventos", nombre: "Eventos", nav: "Eventos", desc: "Eventos y celebraciones: bodas, fiestas y momentos especiales." },
     { slug: "moda", nombre: "Moda y marcas", nav: "Moda y marcas", desc: "Fotos de moda y campañas para marcas, hechas por mí de principio a fin." },
     { slug: "espacios", nombre: "Espacios", nav: "Espacios", desc: "Fotos de interiores, locales y lugares que quieren verse mejor." },
     { slug: "stock", nombre: "Fotos de stock", nav: "Fotos de stock", desc: "Fotos listas para vender en bancos de imágenes, tomadas con calma y detalle." }
