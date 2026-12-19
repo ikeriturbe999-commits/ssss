@@ -253,15 +253,23 @@
   function setupPhotos() {
     var hero = document.getElementById("heroPhoto");
     if (hero) {
-      probe("images/portada.jpg").then(function (src) {
-        if (src) hero.innerHTML = '<img src="' + src + '" alt="' + esc(C.nombre || "") + '">';
-      });
+      if (window.PHOTO_PORTADA) {
+        hero.innerHTML = '<img src="' + window.PHOTO_PORTADA + '" alt="' + esc(C.nombre || "") + '">';
+      } else {
+        probe("images/portada.jpg").then(function (src) {
+          if (src) hero.innerHTML = '<img src="' + src + '" alt="' + esc(C.nombre || "") + '">';
+        });
+      }
     }
     var about = document.getElementById("aboutPhoto");
     if (about) {
-      probe("images/sobre-mi.jpg").then(function (src) {
-        if (src) about.innerHTML = '<img src="' + src + '" alt="' + esc(C.nombre || "") + '">';
-      });
+      if (window.PHOTO_SOBRE) {
+        about.innerHTML = '<img src="' + window.PHOTO_SOBRE + '" alt="' + esc(C.nombre || "") + '">';
+      } else {
+        probe("images/sobre-mi.jpg").then(function (src) {
+          if (src) about.innerHTML = '<img src="' + src + '" alt="' + esc(C.nombre || "") + '">';
+        });
+      }
     }
   }
 
