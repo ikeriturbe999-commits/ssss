@@ -33,7 +33,7 @@
   function getEventos() {
     if (window.PHOTO_EVENTOS && window.PHOTO_EVENTOS.length) return window.PHOTO_EVENTOS;
     if (window.PHOTO_EV && window.PHOTO_EV.length) {
-      return [{ id: "evento-1", nombre: "Evento 1", fotos: window.PHOTO_EV }];
+      return [{ id: "posada-lagunillas", nombre: "Posada Lagunillas", lugar: "Lagunillas, Michoacán", fotos: window.PHOTO_EV }];
     }
     return [];
   }
@@ -160,13 +160,13 @@
   }
 
   function pageEvento(ev) {
-    var waMsg = "Hola " + (C.nombre || "").split(" ")[0] + ", vi tu sitio y me interesa una sesión de fotos (Eventos: " + ev.nombre + "). ¿Me das más información?";
+    var waMsg = "Hola " + (C.nombre || "").split(" ")[0] + ", vi tu sitio y me interesa una sesión de fotos (Eventos: " + ev.nombre + (ev.lugar ? ", " + ev.lugar : "") + "). ¿Me das más información?";
     return '<div class="page session theme-dark">' +
       '<div class="wrap">' +
         '<a class="back-home" href="#/eventos">← Volver a Eventos</a>' +
         '<div class="session-head">' +
           '<div>' +
-            '<span class="eyebrow">Evento</span>' +
+            '<span class="eyebrow">Evento' + (ev.lugar ? ' · ' + esc(ev.lugar) : '') + '</span>' +
             '<h2>' + esc(ev.nombre) + '</h2>' +
             (ev.desc ? '<p class="session-desc">' + esc(ev.desc) + '</p>' : '') +
           '</div>' +
@@ -326,7 +326,7 @@
     box.innerHTML = evs.map(function (ev) {
       return '<a class="album" href="#/evento/' + esc(ev.id) + '">' +
         '<div class="album-cover"><img src="' + ev.fotos[0] + '" alt="' + esc(ev.nombre) + '" loading="lazy"></div>' +
-        '<div class="album-info"><b>' + esc(ev.nombre) + '</b><span>' + ev.fotos.length + (ev.fotos.length === 1 ? " foto" : " fotos") + ' · Ver evento →</span></div>' +
+        '<div class="album-info"><b>' + esc(ev.nombre) + '</b>' + (ev.lugar ? '<em class="album-lugar">' + esc(ev.lugar) + '</em>' : '') + '<span>' + ev.fotos.length + (ev.fotos.length === 1 ? " foto" : " fotos") + ' · Ver evento →</span></div>' +
       '</a>';
     }).join("");
   }
