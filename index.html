@@ -20,7 +20,7 @@
   <nav class="nav" id="nav">
    <button data-t="inicio">Inicio</button><button data-t="torneo">Torneo Actual</button><button data-t="marcador">Marcador FNCS</button><button data-t="club">Creadores</button><button data-t="coaches">Coaches</button><button data-t="comunidad">Comunidad &amp; Muro</button>
   </nav>
-  <div class="act"><button class="pill hot" data-a="join" data-v="creator">ÚNETE AL CLUB</button></div>
+  <div class="act"><button class="pill hot" data-a="join" data-v="creator">ÚNETE A CREADORES</button></div>
  </div>
 </div>
 <div class="w">
@@ -74,7 +74,7 @@
 
 <!-- CLUB -->
 <section class="pg" id="p-club" hidden>
- <div class="card" id="freeCreator" style="border-color:#38bdf899;background:linear-gradient(160deg,#13233c,#131c2f)">
+ <div class="card" id="freeCreator" style="border-color:#e11d2e99;background:linear-gradient(160deg,#241216,#16161a)">
   <h2>🎥 Creadores sin código</h2>
   <p class="mu sm" style="margin:0 0 10px">¿No tienes código de creador y solo quieres ganar dinero compartiendo tu enlace? No pedimos seguidores, ni canal, ni requisitos: escribe tu nombre y tu WhatsApp y te damos tu código al instante.</p>
   <div id="fcForm">
@@ -158,7 +158,7 @@ const left=()=>Math.max(0,P.settings.limit-P.players.length),isOpen=()=>P.settin
 const cname=code=>{const c=P.creators.find(x=>x.code===code);return c?c.name:code||''};
 function paint(){const s=P.settings;
  document.title=s.brand+' · Torneos oficiales de Fortnite';$('#bn').textContent=s.brand;
- const crest=(el,logo)=>{el.style.backgroundImage=logo?`url("${logo}")`:'';el.textContent=logo?'':s.brand.split(/\s+/).map(w=>w[0]).join('').slice(0,3)};crest($('#crest'),s.logo);
+ const crest=(el,logo)=>{const src=logo||'logo.jpg';el.style.backgroundImage=`url("${src}")`;el.textContent=''};crest($('#crest'),s.logo);
  const lv=$('#live');lv.hidden=!(s.liveOn&&s.liveUrl);lv.innerHTML=`🔴 EN VIVO AHORA: ${esc(s.liveName||s.brand)} está transmitiendo — <a target="_blank" rel="noopener" href="${esc(s.liveUrl)}">Ver Directo</a>`;
  const ug=$('#urg');ug.hidden=!(isOpen()&&left()<10);ug.textContent='🔥 ¡ÚLTIMOS LUGARES DISPONIBLES! Aparta antes de que se llene';
  const open=isOpen(),pd=P.players.filter(p=>p.paid).length;
@@ -229,7 +229,7 @@ $('#sub').onclick=async()=>{const er=$('#er'),b=$('#sub');er.textContent='';cons
   else{ME={epic:d.epic};store('ebMe',ME);toast('¡Lugar apartado!');await load();$('#tk').scrollIntoView({behavior:'smooth'})}}catch(e){er.textContent='Sin conexión. Intenta otra vez.'}
  b.disabled=false;b.textContent='Generar mi ticket'};
 /* ---------- buscador / pase ---------- */
-const passHTML=(o)=>`<div class="pass"><div class="row" style="align-items:center"><div class="crest"><div style="background-image:${P.settings.logo?`url('${esc(P.settings.logo)}')`:'none'}">${P.settings.logo?'':'EB'}</div></div><span class="metal" style="font-size:16px">${esc(P.settings.brand)}</span></div><small class="mu">${esc(o.kind)}</small><div class="n ff">${esc(o.name)}</div>${o.lines.map(l=>`<div>${l}</div>`).join('')}</div>`;
+const passHTML=(o)=>`<div class="pass"><div class="row" style="align-items:center"><div class="crest"><div style="background-image:url('${esc(P.settings.logo||'logo.jpg')}')"></div></div><span class="metal" style="font-size:16px">${esc(P.settings.brand)}</span></div><small class="mu">${esc(o.kind)}</small><div class="n ff">${esc(o.name)}</div>${o.lines.map(l=>`<div>${l}</div>`).join('')}</div>`;
 async function search(){const v=$('#q').value.trim(),o=$('#qres');if(v.length<3)return o.innerHTML='<p class="err">Escribe tu Epic ID.</p>';o.innerHTML='<div class="sk"></div>';
  try{const d=await lookup(v);if(d.strike&&d.strike.level===3){lockdown(d.epic,d.strike.reason);return}
   if(d.known){ME={epic:d.epic};store('ebMe',ME);INFO=d;ticket()}
@@ -266,7 +266,7 @@ function fcPaint(){
  const out=$('#fcOut'),form=$('#fcForm');let saved=null;try{saved=JSON.parse(localStorage.getItem('ebMyCreatorCode')||'null')}catch(e){}
  if(saved&&saved.code&&out){
   out.hidden=false;if(form)form.hidden=true;
-  out.innerHTML=`<div class="card" style="border-color:#34d39988;background:linear-gradient(160deg,#0f2a2a,#131c2f);margin:0">
+  out.innerHTML=`<div class="card" style="border-color:#2f9e6b88;background:linear-gradient(160deg,#12241c,#16161a);margin:0">
    <small class="mu">TU CÓDIGO DE CREADOR</small>
    <div class="n ff" style="font-size:38px;color:var(--gr);letter-spacing:2px;margin:6px 0">${esc(saved.code)}</div>
    <div class="mu sm">Guárdalo. Comparte tu enlace: <b style="color:var(--cy)">?ref=${esc(saved.code)}</b></div>
