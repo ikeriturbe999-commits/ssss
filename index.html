@@ -1,79 +1,339 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iker Santiago · Fotógrafo profesional</title>
-  <meta name="description" content="Iker Santiago, fotógrafo profesional. Productos, retratos, redes sociales, eventos, moda y marcas, espacios y fotos de stock.">
-  <link rel="canonical" href="https://ikersantiago.com/">
-  <meta property="og:title" content="Iker Santiago · Fotógrafo profesional">
-  <meta property="og:description" content="Fotografía profesional de productos, retratos, eventos y más. Pide tu precio por WhatsApp.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ikersantiago.com/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0C'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23B87333' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23B87333'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-top">
-      <a class="brand" href="#/inicio" aria-label="Inicio"></a>
-      <a class="header-cta" href="#/contacto">Escríbeme</a>
-    </div>
-    <nav class="header-nav" aria-label="Secciones"></nav>
-    <nav class="header-cats" aria-label="Tipos de fotos"></nav>
-  </header>
+<html lang="es"><head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=8b7f8919-5706-4ecc-a2d3-7a6fe14fc105
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090C10">
+<title>ELITE BATTLE · Torneos oficiales de Fortnite</title>
+<meta name="description" content="ELITE BATTLE: torneos oficiales de Fortnite en México, marcador FNCS, Guerra de Comunidades, Club de Creadores y Coaches gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="site">
+<div class="top">
+ <div class="bar live" id="live" hidden></div><div class="bar urg" id="urg" hidden></div>
+ <div class="hd">
+  <a class="brand" href="#/inicio"><div class="crest"><div id="crest">EB</div></div><span class="metal" id="bn">ELITE BATTLE</span></a>
+  <nav class="nav" id="nav">
+   <button data-t="inicio">Inicio</button><button data-t="torneo">Torneo Actual</button><button data-t="marcador">Marcador FNCS</button><button data-t="club">Creadores</button><button data-t="coaches">Coaches</button><button data-t="comunidad">Comunidad &amp; Muro</button>
+  </nav>
+  <div class="act"><button class="pill hot" data-a="join" data-v="creator">ÚNETE AL CLUB</button></div>
+ </div>
+</div>
+<div class="w">
 
-  <main id="app"></main>
+<!-- INICIO -->
+<section class="pg" id="p-inicio">
+ <div id="hero"><div class="sk"></div><div class="sk" style="height:60px"></div></div>
+ <div id="lobby"><div class="sk" style="height:220px"></div></div>
+ <div class="cmd">
+  <div class="card"><h2>⚔️ Guerra de Comunidades en Vivo</h2><div id="warLive"></div><a class="btn s gh" href="#/marcador" style="margin-top:14px">Ver Marcador FNCS</a></div>
+  <div class="card"><h2>📡 Radar de Actividad</h2><div class="radar" id="radar"></div></div>
+ </div>
+ <div class="card"><h2>🏆 Salón de la Fama</h2><div id="hall"></div>
+  <div class="trust"><span>💸 Pagos al terminar la final</span><span>⚡ Salas NA-Central sin lag</span><span>🚫 Cero tolerancia a trampas</span></div></div>
+ <div class="card"><h2>🔍 Consulta tu Racha y Pase</h2><div class="srch"><input id="q" placeholder="Escribe tu Epic ID" autocomplete="off"><button id="qbtn">Buscar</button></div><div id="qres"></div></div>
+ <div class="card" id="sp-card" hidden><h2>Patrocinadores y Tiendas Aliadas</h2><div class="grid ga" id="spons"></div></div>
+</section>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <p class="footer-name"></p>
-        <p class="footer-desc"></p>
-      </div>
-      <nav class="footer-nav" aria-label="Pie de página"></nav>
-    </div>
-    <p class="footer-copy"></p>
-  </footer>
-
-  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.9 4.5 4 .6.3 1.1.4 1.5.5.6.1 1.2.1 1.7 0 .5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg>
-  </a>
-
-  <div class="lightbox" id="lightbox" hidden>
-    <button class="lb-close" aria-label="Cerrar">×</button>
-    <button class="lb-prev" aria-label="Anterior">‹</button>
-    <img class="lb-img" alt="">
-    <button class="lb-next" aria-label="Siguiente">›</button>
+<!-- TORNEO -->
+<section class="pg" id="p-torneo" hidden>
+ <div class="card" id="tdet"></div>
+ <div id="bounty"></div>
+ <div class="two">
+  <div>
+   <div class="card"><h2>Premios</h2><div class="sc"><table><tbody id="prem"></tbody></table></div></div>
+   <div class="card"><h2>Reglas</h2><div class="txt" id="rulesL"></div></div>
+   <div class="card"><h2>Datos de pago</h2><div id="payL"></div></div>
   </div>
+  <div>
+   <div class="card" id="reg">
+    <h2>Aparta tu lugar</h2>
+    <label for="ep">Tu Epic ID (o nombre del dúo/equipo)</label><input id="ep" maxlength="30" autocomplete="off" placeholder="Ej. Shadow_MX">
+    <div class="err" id="warn" role="alert"></div>
+    <label for="wa">Tu WhatsApp (10 dígitos, privado)</label><input id="wa" inputmode="numeric" maxlength="10" placeholder="4431234567">
+    <label for="rc">Código de Creador / Referido (opcional)</label><input id="rc" maxlength="16" autocomplete="off" autocapitalize="characters" placeholder="Si un creador te invitó">
+    <p class="mu sm">Tu número solo lo ve el organizador. Nunca aparece en la tabla.</p>
+    <div class="err" id="er" role="alert"></div><button id="sub">Generar mi ticket</button>
+   </div>
+   <div id="tk"></div>
+  </div>
+ </div>
+ <div class="card"><h2>En el autobús</h2><div id="prog"></div>
+  <input id="sq" placeholder="Busca tu Epic ID" autocomplete="off"><div class="sc"><table><thead><tr><th>#</th><th>Jugador</th><th>Estatus</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</section>
 
-  <form name="contacto" data-netlify="true" netlify hidden>
-    <input type="text" name="nombre">
-    <input type="text" name="telefono">
-    <input type="text" name="necesitas">
-  </form>
+<!-- MARCADOR -->
+<section class="pg" id="p-marcador" hidden>
+ <div class="card"><h2>Marcador FNCS &amp; Guerra de Comunidades</h2>
+  <div class="sub" id="mtab"><button data-m="ind" class="on">Tabla Individual</button><button data-m="war">⚔️ Guerra de Comunidades</button></div><div id="mbody"></div></div>
+</section>
 
-  <script src="config.js"></script>
-  <script src="photo-portada.js"></script>
-  <script src="photo-sobre.js"></script>
-  <script src="photo-evento-1.js"></script>
-  <script src="photo-evento-2.js"></script>
-  <script src="photo-evento-3.js"></script>
-  <script src="photo-evento-4.js"></script>
-  <script src="photo-evento-5.js"></script>
-  <script src="photo-evento-6.js"></script>
-  <script src="photo-evento-7.js"></script>
-  <script src="photo-evento-8.js"></script>
-  <script src="photo-evento-9.js"></script>
-  <script src="photo-evento-10.js"></script>
-  <script src="photo-evento-11.js"></script>
-  <script src="photo-evento-12.js"></script>
-  <script src="photo-evento-13.js"></script>
-  <script src="photo-evento-14.js"></script>
-  <script src="photo-evento-15.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+<!-- CLUB -->
+<section class="pg" id="p-club" hidden>
+ <div class="card" id="freeCreator" style="border-color:#38bdf899;background:linear-gradient(160deg,#13233c,#131c2f)">
+  <h2>🎥 Creadores sin código</h2>
+  <p class="mu sm" style="margin:0 0 10px">¿No tienes código de creador y solo quieres ganar dinero compartiendo tu enlace? No pedimos seguidores, ni canal, ni requisitos: escribe tu nombre y tu WhatsApp y te damos tu código al instante.</p>
+  <div id="fcForm">
+   <label for="fc_name">Tu nombre o alias de creador</label>
+   <input id="fc_name" maxlength="40" autocomplete="off" placeholder="Ej. KiraGaming">
+   <label for="fc_wa">Tu WhatsApp (10 dígitos, privado)</label>
+   <input id="fc_wa" inputmode="numeric" maxlength="10" placeholder="4431234567">
+   <div class="err" id="fc_er" role="alert"></div>
+   <button id="fc_btn">DAME MI CÓDIGO DE CREADOR</button>
+  </div>
+  <div id="fcOut" hidden></div>
+ </div>
+ <div class="card"><h2>Únete a Creadores</h2><span class="tag t-ok" id="cMin"></span><div class="txt" id="cReq" style="margin-top:10px"></div>
+  <button style="margin-top:12px" data-a="join" data-v="creator">Postularme como Creador</button></div>
+ <div class="card gold"><h2>🔑 Hosts Oficiales de Salas Privadas (Beneficios Extra)</h2><div class="txt" id="cHost"></div></div>
+ <div class="card"><h2>Rangos y Comisiones</h2><div class="grid g3" id="cRanks"></div></div>
+ <div class="card"><h2>Ranking Oficial · Más Activos y Más Queridos</h2><p class="mu sm">Actividad = jugadores confirmados × 5 + votos ❤️</p><div class="grid ga" id="cRank"></div></div>
+</section>
+
+<!-- COACHES -->
+<section class="pg" id="p-coaches" hidden>
+ <div class="card"><h2>Academia &amp; Coaching Gratuito</h2><div class="txt" id="coDesc"></div><button style="margin-top:12px" data-a="join" data-v="coach">Postularme como Coach</button></div>
+ <div class="grid ga" id="coList"></div>
+</section>
+
+<!-- COMUNIDAD -->
+<section class="pg" id="p-comunidad" hidden>
+ <div class="bento" id="bento"></div>
+ <div class="card"><h2>🔥 Muro Disciplinario y Redención</h2><div class="sub" id="wtab"></div><div id="wbody"></div></div>
+ <div class="card"><h2>¿Cómo funciona?</h2><div class="grid g3" id="how"></div></div>
+ <div class="card"><h2>Preguntas frecuentes</h2><div id="faq"></div></div>
+</section>
+<footer>ELITE BATTLE · No afiliado a Epic Games. Fortnite es marca de Epic Games, Inc.</footer>
+</div>
+<a class="wafl" id="wafl" target="_blank" rel="noopener" hidden>¿Dudas? WhatsApp</a>
+</div>
+
+<!-- MODALES -->
+<div class="modal" id="mjoin" hidden><div class="mbox card">
+ <h2>Únete a Creadores</h2>
+ <div class="sub" id="jtype"><button data-j="creator">Creador de Contenido</button><button data-j="coach">Coach del Club</button></div>
+ <label>Nombre o Epic ID</label><input id="j_name" maxlength="40" autocomplete="off">
+ <label>Plataforma principal</label><select id="j_plat"><option value="">Elige una…</option><option>TikTok</option><option>Twitch</option><option>YouTube</option><option>Kick</option></select>
+ <label>Link de tu TikTok / canal</label><input id="j_url" inputmode="url" autocapitalize="off" placeholder="https://...">
+ <label id="j_fl">Seguidores aproximados</label><input id="j_fol" maxlength="20" placeholder="Ej. 2500 o 2.5k">
+ <div id="j_coach" hidden><label>Rango en Fortnite</label><select id="j_rank"><option value="">Elige…</option><option>Unreal</option><option>Champion</option><option>Elite</option><option>Diamond</option><option>Platinum</option><option>Gold</option><option>Silver</option><option>Bronze</option></select>
+  <label>Especialidad</label><select id="j_spec"><option value="">Elige…</option><option>Boxfights</option><option>Rotaciones</option><option>Aim</option><option>Construcción</option><option>General</option></select>
+  <label>Horarios de clase (opcional)</label><input id="j_sch" maxlength="120" placeholder="Ej. Lun a Vie 7pm-9pm"></div>
+ <label>Tu WhatsApp (10 dígitos, privado)</label><input id="j_wa" inputmode="numeric" maxlength="10">
+ <label class="chk" id="j_ec"><input type="checkbox" id="j_epic"><span>🔑 Tengo Código de Apoya a un Creador de Epic Games y quiero apoyar abriendo salas privadas</span></label>
+ <div class="err" id="j_er" role="alert"></div><div class="ok" id="j_ok" role="status"></div>
+ <div class="row"><button id="j_sub" style="flex:2">Enviar solicitud</button><button class="gh" data-a="close" style="flex:1">Cerrar</button></div>
+</div></div>
+<div class="modal" id="mclass" hidden><div class="mbox card" id="mclassIn"></div></div>
+<div class="modal" id="mpass" hidden><div class="mbox"><div id="passIn"></div><p class="c mu sm">📸 Captura esta tarjeta y presúmela en TikTok</p><button class="gh" data-a="close">Cerrar</button></div></div>
+<div class="ban" id="ban" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),p2=n=>String(n).padStart(2,'0');
+const TABS=['inicio','torneo','marcador','club','coaches','comunidad'],RN=['Academy','Creator Pro','Partner Élite'];
+let P=null,INFO=null,ME=null,WT=1,MT='ind',JT='creator',RP={},cdT;
+try{ME=JSON.parse(localStorage.getItem('ebMe'))}catch(e){}
+const store=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+async function copy(v){try{await navigator.clipboard.writeText(v);toast('Copiado: '+v)}catch(e){toast('Mantén presionado para copiar')}}
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const wl=(num,msg)=>`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+/* ---------- navegación ---------- */
+function route(){let t=(location.hash.match(/^#\/(\w+)/)||[])[1];if(!t&&new URLSearchParams(location.search).get('ref'))t='torneo';if(!TABS.includes(t))t='inicio';
+ TABS.forEach(x=>$('#p-'+x).hidden=x!==t);$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));window.scrollTo(0,0)}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)location.hash='#/'+b.dataset.t};window.addEventListener('hashchange',route);
+/* ---------- bloqueo Strike 3 ---------- */
+function lockdown(epic,reason){store('ebBan',epic);document.body.classList.add('lock');$('.site').setAttribute('inert','');
+ const b=$('#ban');b.hidden=false;b.innerHTML=`<div class="wall f3"><div><span class="fe">🔥</span><span class="fe">💀</span><span class="fe">🔥</span></div><h2>EXPULSADO DE POR VIDA POR TRAMPAS — ACCESO DENEGADO PARA SIEMPRE</h2><div class="eid">${esc(epic)}</div><p class="mu">Exhibido en el Muro Disciplinario${reason?` · Motivo: ${esc(reason)}`:''}</p></div>`}
+function unlock(){store('ebBan',null);document.body.classList.remove('lock');$('.site').removeAttribute('inert');$('#ban').hidden=true}
+async function lookup(epic){const r=await fetch('/api/player?epic='+encodeURIComponent(epic)),d=await r.json();if(!r.ok)throw new Error(d.error||'Error');return d}
+async function checkEpic(epic){epic=(epic||'').trim();if(epic.length<3)return null;try{const d=await lookup(epic);if(d.strike&&d.strike.level===3){lockdown(d.epic,d.strike.reason);return d}return d}catch(e){return null}}
+/* ---------- datos ---------- */
+async function load(){try{P=await(await fetch('/api/public',{cache:'no-store'})).json();if(ME&&ME.epic){try{INFO=await lookup(ME.epic);if(INFO.strike&&INFO.strike.level===3)lockdown(INFO.epic,INFO.strike.reason)}catch(e){}}paint()}catch(e){if(!P)$('#hero').innerHTML='<div class="card">No pudimos cargar. Revisa tu conexión.</div>'}}
+const left=()=>Math.max(0,P.settings.limit-P.players.length),isOpen=()=>P.settings.open&&left()>0;
+const cname=code=>{const c=P.creators.find(x=>x.code===code);return c?c.name:code||''};
+function paint(){const s=P.settings;
+ document.title=s.brand+' · Torneos oficiales de Fortnite';$('#bn').textContent=s.brand;
+ const crest=(el,logo)=>{el.style.backgroundImage=logo?`url("${logo}")`:'';el.textContent=logo?'':s.brand.split(/\s+/).map(w=>w[0]).join('').slice(0,3)};crest($('#crest'),s.logo);
+ const lv=$('#live');lv.hidden=!(s.liveOn&&s.liveUrl);lv.innerHTML=`🔴 EN VIVO AHORA: ${esc(s.liveName||s.brand)} está transmitiendo — <a target="_blank" rel="noopener" href="${esc(s.liveUrl)}">Ver Directo</a>`;
+ const ug=$('#urg');ug.hidden=!(isOpen()&&left()<10);ug.textContent='🔥 ¡ÚLTIMOS LUGARES DISPONIBLES! Aparta antes de que se llene';
+ const open=isOpen(),pd=P.players.filter(p=>p.paid).length;
+ $('#hero').innerHTML=`<div class="hero cmp"><div style="display:flex;justify-content:center"><div class="crest big"><div id="crestB"></div></div></div><h1 class="metal">${esc(s.brand)}</h1><p class="lead">${esc(s.slogan)}</p></div>`;crest($('#crestB'),s.logo);
+ const L0=Math.max(1,s.limit);
+ $('#lobby').innerHTML=`<div class="lobby"><div class="lb-top"><span class="lb-tag">LOBBY DEL TORNEO</span><span class="badge ${open?'on':'off'}"><i></i>${open?'INSCRIPCIONES ABIERTAS':'CUPOS LLENOS'}</span></div>
+  <div class="lb-tname">${esc(s.name)}</div><small class="mu">PREMIO TOTAL</small><div class="lb-prize">${esc(s.prize)}</div>
+  <div class="lb-chips"><span>🎮 ${esc(s.mode)}</span><span>🎟️ $${esc(s.price)} MXN</span>${s.hostName?`<span>👑 Host: ${esc(s.hostName)}</span>`:''}</div>
+  <div class="cd" id="cd"></div>
+  <div class="lb-row"><b>${pd} / ${L0} jugadores confirmados</b><span class="mu">${left()>0?`quedan ${left()}`:'sin lugares'}</span></div><div class="bar2"><i style="width:${Math.min(100,pd/L0*100)}%"></i></div>
+  <a class="btn lb-btn" href="#/torneo">🎮 ENTRAR AL LOBBY (INSCRIBIRME)</a></div>`;
+ paintInicio();
+ $('#hall').innerHTML=P.hall.length?P.hall.slice(0,3).map(h=>`<div class="hall"><div class="mu sm">${esc(h.name)} · ${new Date(h.date).toLocaleDateString('es-MX')}</div><div class="pod" style="margin-top:8px"><div><span class="m">🥈</span><br>${esc(h.second||'—')}</div><div class="p1"><span class="m">🥇</span><br><b>${esc(h.first||'—')}</b></div><div><span class="m">🥉</span><br>${esc(h.third||'—')}</div></div>${h.community?`<div class="camp">👑 Comunidad Campeona: ${esc(h.community)}</div>`:''}</div>`).join(''):'<div class="trophy"><div class="t">🏆</div><p>👑 El trono está esperando dueño</p><small>El campeón de este torneo inaugurará el Salón de la Fama</small></div>';
+ $('#sp-card').hidden=!s.sponsors.length;$('#spons').innerHTML=s.sponsors.map(x=>`<div class="sp"><strong>${esc(x.name)}</strong><span class="mu">${esc(x.offer)}</span>${x.url?`<a class="btn s gh" target="_blank" rel="noopener" href="${esc(x.url)}">Visitar tienda</a>`:''}</div>`).join('');
+ paintTorneo();paintMarcador();paintClub();paintCoaches();paintComunidad();clock();
+ const w=$('#wafl');w.hidden=!s.wa;w.href=wl(s.wa,'Hola, tengo una duda sobre el torneo.');
+ const r=new URLSearchParams(location.search).get('ref');if(r&&!$('#rc').value)$('#rc').value=r.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,16)}
+function clock(){clearInterval(cdT);const f=()=>{const e=$('#cd');if(!e)return;const d=Math.max(0,new Date(P.settings.date)-Date.now())/1e3|0;e.innerHTML=[['Días',d/86400|0],['Horas',d%86400/3600|0],['Min',d%3600/60|0],['Seg',d%60]].map(x=>`<div><b>${p2(x[1])}</b><span>${x[0]}</span></div>`).join('')};f();cdT=setInterval(f,1000)}
+/* ---------- inicio: guerra en vivo y radar ---------- */
+const warRows=()=>{const m={};P.scores.forEach(r=>{if(!r.ref)return;const x=m[r.ref]||(m[r.ref]={ref:r.ref,pts:0,n:0});x.pts+=r.pts;x.n++});return Object.values(m).sort((a,b)=>b.pts-a.pts)};
+const hash=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0),pick=(a,k)=>a[hash(k)%a.length];
+function ago(t){const m=Math.max(0,(Date.now()-t)/6e4|0);return m<1?'justo ahora':m<60?`hace ${m} min`:m<1440?`hace ${m/60|0} h`:`hace ${m/1440|0} d`}
+function paintInicio(){const w=warRows(),M=['🥇','🥈','🥉','4️⃣'];
+ if(!w.length)$('#warLive').innerHTML='<p class="mu" style="margin:0">Todavía no hay Teams peleando. Entra con el código de tu creador favorito y suma puntos para su comunidad. 💪</p>';
+ else{const a=w[0],b=w[1],tot=a.pts+(b?b.pts:0)||1;
+  $('#warLive').innerHTML=(b?`<div class="vs"><span>Team ${esc(cname(a.ref))}<br><b style="color:var(--cy)">${a.pts}</b></span><div class="vsb"><i style="width:${a.pts/tot*100}%"></i></div><span style="text-align:right">Team ${esc(cname(b.ref))}<br><b style="color:#ec4899">${b.pts}</b></span></div>`:`<div class="vs"><span>Team ${esc(cname(a.ref))}</span><div class="vsb"><i style="width:100%"></i></div><span>${a.pts}</span></div>`)
+   +w.slice(0,4).map((x,i)=>`<div class="wrow"><span>${M[i]}</span><span>Team ${esc(cname(x.ref))} · ${x.n} guerrero(s)</span><b>${x.pts}</b><div class="wbar"><i style="width:${x.pts/w[0].pts*100}%"></i></div></div>`).join('')}
+ const ev=[];
+ P.players.forEach(p=>{if(!p.t)return;const e=esc(p.epic);let txt,k='';
+  if(p.paid)txt=pick(['<b>'+e+'</b> ya confirmó, listo pa saltar ✅','<b>'+e+'</b> ya pagó, ¡a la sala! ✅','Pago confirmado de <b>'+e+'</b>, qué rápido ✅'],p.epic);
+  else if(p.streak>=2){txt=pick(['<b>'+e+'</b> regresa con racha 🔥 x'+p.streak+', no falla','Racha 🔥 x'+p.streak+' para <b>'+e+'</b>, ya es de la casa'],p.epic);k='f'}
+  else txt=pick(['<b>'+e+'</b> apartó el lugar #'+p2(p.slot)+' 🎮','<b>'+e+'</b> se anotó, lugar #'+p2(p.slot),'Ya cayó <b>'+e+'</b> al lobby, lugar #'+p2(p.slot)+' 🔥'],p.epic);
+  ev.push({t:p.t,h:txt,k})});
+ P.creators.forEach(c=>{if(c.since)ev.push({t:c.since,k:'c',h:pick(['<b>'+esc(c.name)+'</b> ya es creador de ELITE BATTLE ('+esc(c.platform)+') 🎥 — código: <b>'+esc(c.code)+'</b>','Bienvenido a Creadores, <b>'+esc(c.name)+'</b> ('+esc(c.platform)+') 🎥 Usa el código <b>'+esc(c.code)+'</b>'],c.name)})});
+ ev.sort((a,b)=>b.t-a.t);
+ $('#radar').innerHTML=ev.slice(0,8).map(x=>`<div class="ev ${x.k}"><span class="dot"></span><div>${x.h}<small>${ago(x.t)}</small></div></div>`).join('')||'<p class="mu" style="margin:0">Aquí va a salir todo lo que pase en el lobby. ¡Sé el primero en anotarte!</p>'}
+/* ---------- torneo ---------- */
+function paintTorneo(){const s=P.settings,open=isOpen(),L=Math.max(1,s.limit),pd=P.players.filter(p=>p.paid).length;
+ $('#tdet').innerHTML=`<span class="badge ${open?'on':'off'}"><i></i>${open?'INSCRIPCIONES ABIERTAS':'CUPOS LLENOS'}</span><h1>${esc(s.name)}</h1>
+  <div class="grid g3"><div class="val"><small>Modo</small><p>${esc(s.mode)}</p></div><div class="val"><small>Fecha</small><p>${esc(new Date(s.date).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'}))}</p></div><div class="val big"><small>Entrada</small><p>$${esc(s.price)} MXN</p></div></div>
+  ${s.hostName?`<p style="margin-top:12px"><span class="hostb">👑 HOST OFICIAL</span> Sala abierta por <b>${esc(s.hostName)}</b></p>`:''}`;
+ $('#bounty').innerHTML=s.bountyOn&&s.bountyEpic?`<div class="bounty"><h3>🎯 EL MÁS BUSCADO (BOUNTY HUNTER)</h3><div class="ff" style="font-size:28px;font-weight:700">${esc(s.bountyEpic)}</div><p>Recompensa extra: <b>${esc(s.bountyReward)}</b><br><span class="mu sm">Elimínalo y manda tu clip o captura.</span></p><a class="btn s gn" target="_blank" rel="noopener" href="${wl(s.wa,'Hola, quiero reclamar el Bounty de '+s.bountyEpic+'. Aquí va mi clip/captura.')}">📸 Reclamar Bounty por WhatsApp</a></div>`:'';
+ $('#prem').innerHTML=`<tr><td>🥇 1.er lugar</td><td><b>${esc(s.prize)}</b></td></tr>`+lines(s.prizeExtra).map(l=>{const i=l.indexOf(':');return i>0?`<tr><td>${esc(l.slice(0,i))}</td><td><b>${esc(l.slice(i+1).trim())}</b></td></tr>`:`<tr><td colspan="2">${esc(l)}</td></tr>`}).join('');
+ $('#rulesL').innerHTML=lines(s.rules).map(r=>'▸ '+esc(r.replace(/^[•\-\s]+/,''))).join('<br>');
+ $('#payL').innerHTML=`${s.mp?`<a class="btn mp" target="_blank" rel="noopener" href="${esc(s.mp)}">Pagar con Mercado Pago</a><br>`:''}<pre>${esc(s.bank)}</pre><button class="s gh" data-a="copy" data-v="${esc(s.bank)}">Copiar datos</button>`;
+ $('#prog').innerHTML=`<strong>${pd} / ${L}</strong> confirmados · ${left()>0?`quedan <strong>${left()}</strong> lugares`:'sin lugares'}<div class="bar2"><i style="width:${Math.min(100,pd/L*100)}%"></i></div>`;
+ $('#sub').disabled=!open;listP();ticket()}
+function listP(){const q=$('#sq').value.trim().toLowerCase(),be=(P.settings.bountyOn?P.settings.bountyEpic:'').toLowerCase();
+ $('#tb').innerHTML=P.players.filter(p=>p.epic.toLowerCase().includes(q)).sort((a,b)=>a.slot-b.slot).map(p=>`<tr><td>#${p2(p.slot)}</td><td>${esc(p.epic)} ${p.streak>=2?`<span class="fire">🔥 x${p.streak}</span>`:''} ${be&&p.epic.toLowerCase()===be?'<span class="tag t-w">🎯 OBJETIVO</span>':''}</td><td><span class="tag ${p.paid?'t-ok':'t-w'}">${p.paid?'LISTO PARA SALTAR':'ESPERANDO PAGO'}</span></td></tr>`).join('')||'<tr><td colspan="3" class="mu">Nadie por aquí todavía</td></tr>'}
+function ticket(){const t=INFO&&INFO.ticket,s=P.settings;if(!t){$('#tk').innerHTML='';return}
+ const sp=t.discount>0;
+ $('#tk').innerHTML=`<div class="card"><div class="tk"><small class="mu">TU TICKET OFICIAL</small><div class="n">#${p2(t.slot)}</div><strong>${esc(INFO.epic)}</strong> ${INFO.streak>=2?`<span class="fire">🔥 Racha x${INFO.streak}</span>`:''}<br>
+  ${t.ref?`<span class="mu sm">Código de Creador: <b style="color:var(--cy)">${esc(t.ref)}</b></span><br>`:''}
+  <span class="stamp ${t.paid?'paid':'pend'}">${t.paid?'PAGADO · LISTO PARA SALTAR':'PENDIENTE DE PAGO'}</span>
+  ${t.paid?'<p>¡Listo! Te mandamos el código de la sala por WhatsApp antes de empezar.</p>':`<p>${sp?`Precio especial autorizado: <b>$${esc(t.price)} MXN</b> <span class="mu">(precio normal $${esc(s.price)})</span>`:`Paga <b>$${esc(t.price)} MXN</b> y manda tu comprobante:`}</p>
+  ${s.mp?`<a class="btn mp" target="_blank" rel="noopener" href="${esc(s.mp)}">Pagar con Mercado Pago</a><br>`:''}<a class="btn gn" target="_blank" rel="noopener" href="${wl(s.wa,`Hola, soy ${INFO.epic}, aparté el lugar #${p2(t.slot)} para el torneo. Te mando mi comprobante de pago.`)}">Mandar comprobante por WhatsApp</a><br>`}
+  <div class="row"><button class="s gh" data-a="cal">📅 Agendar Recordatorio en mi Calendario</button><a class="btn s gh" target="_blank" rel="noopener" href="${wl(s.wa,`Hola, soy ${INFO.epic}. Te envío mi captura de partida.`)}">📸 Enviar Captura de Partida</a></div></div></div>`}
+function addCal(){const s=P.settings,d=new Date(s.date),e=new Date(d.getTime()+7200e3),f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','UID:'+Date.now()+'@elitebattle','DTSTAMP:'+f(new Date()),'DTSTART:'+f(d),'DTEND:'+f(e),'SUMMARY:'+s.name,'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Tu torneo empieza en 30 minutos','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='torneo.ics';a.click()}
+$('#sq').oninput=()=>P&&listP();
+$('#ep').onblur=async()=>{const w=$('#warn');w.textContent='';const d=await checkEpic($('#ep').value);if(d&&d.strike&&d.strike.level<3&&d.strike.active)w.textContent=`⚠ Tienes Strike ${d.strike.level} con suspensión activa. ${d.strike.reason||''}`};
+$('#sub').onclick=async()=>{const er=$('#er'),b=$('#sub');er.textContent='';const epic=$('#ep').value.trim(),wa=$('#wa').value.trim();
+ if(epic.length<3)return er.textContent='Escribe tu Epic ID (mínimo 3 caracteres).';if(!/^\d{10}$/.test(wa))return er.textContent='Tu WhatsApp debe tener 10 dígitos.';
+ b.disabled=true;b.textContent='Apartando…';
+ try{const r=await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({epic,wa,ref:$('#rc').value.trim()})}),d=await r.json();
+  if(r.status===403&&d.strike===3)lockdown(d.epic||epic,'');else if(!r.ok)er.textContent=d.error||'No se pudo registrar.';
+  else{ME={epic:d.epic};store('ebMe',ME);toast('¡Lugar apartado!');await load();$('#tk').scrollIntoView({behavior:'smooth'})}}catch(e){er.textContent='Sin conexión. Intenta otra vez.'}
+ b.disabled=false;b.textContent='Generar mi ticket'};
+/* ---------- buscador / pase ---------- */
+const passHTML=(o)=>`<div class="pass"><div class="row" style="align-items:center"><div class="crest"><div style="background-image:${P.settings.logo?`url('${esc(P.settings.logo)}')`:'none'}">${P.settings.logo?'':'EB'}</div></div><span class="metal" style="font-size:16px">${esc(P.settings.brand)}</span></div><small class="mu">${esc(o.kind)}</small><div class="n ff">${esc(o.name)}</div>${o.lines.map(l=>`<div>${l}</div>`).join('')}</div>`;
+async function search(){const v=$('#q').value.trim(),o=$('#qres');if(v.length<3)return o.innerHTML='<p class="err">Escribe tu Epic ID.</p>';o.innerHTML='<div class="sk"></div>';
+ try{const d=await lookup(v);if(d.strike&&d.strike.level===3){lockdown(d.epic,d.strike.reason);return}
+  if(d.known){ME={epic:d.epic};store('ebMe',ME);INFO=d;ticket()}
+  if(!d.known)return o.innerHTML='<p class="mu">No encontramos ese Epic ID todavía. ¡Inscríbete en el próximo torneo!</p>';
+  const L=[d.streak>=1?`<span class="fire">🔥 Racha: ${d.streak} torneo(s) jugado(s)</span>`:'Aún sin racha'];
+  if(d.ticket)L.push(`Ticket #${p2(d.ticket.slot)} · <span class="tag ${d.ticket.paid?'t-ok':'t-w'}">${d.ticket.paid?'PAGADO':'PENDIENTE'}</span>`);
+  if(d.strike)L.push(`<span class="tag t-w">Strike ${d.strike.level}${d.strike.active?' · suspensión activa':' · sanción cumplida'}</span> ${esc(d.strike.reason)}`);
+  o.innerHTML=passHTML({kind:'PASE OFICIAL DE JUGADOR',name:d.epic,lines:L})}catch(e){o.innerHTML=`<p class="err">${esc(e.message)}</p>`}}
+$('#qbtn').onclick=search;$('#q').onkeydown=e=>{if(e.key==='Enter')search()};
+/* ---------- marcador ---------- */
+function paintMarcador(){const rows=P.scores.slice().sort((a,b)=>b.pts-a.pts),M=['🥇','🥈','🥉'];
+ $$('#mtab button').forEach(b=>b.classList.toggle('on',b.dataset.m===MT));
+ if(MT==='ind')$('#mbody').innerHTML=rows.length?`<div class="sc"><table><thead><tr><th>Puesto</th><th>Jugador</th><th>Comunidad</th><th>PJ</th><th>👑</th><th>🎯</th><th>⭐ Pts</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${M[i]||'#'+(i+1)}</td><td><b>${esc(r.epic)}</b></td><td>${esc(cname(r.ref))||'—'}</td><td>${r.games}</td><td>${r.wins}</td><td>${r.kills}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="mu">El marcador se llena cuando empiezan las partidas.</p>';
+ else{const m={};rows.forEach(r=>{if(!r.ref)return;const x=m[r.ref]||(m[r.ref]={ref:r.ref,pts:0,n:0});x.pts+=r.pts;x.n++});const w=Object.values(m).sort((a,b)=>b.pts-a.pts);
+  $('#mbody').innerHTML=w.length?`<div class="sc"><table><thead><tr><th>Puesto</th><th>Comunidad</th><th>Guerreros</th><th>⭐ Puntos</th></tr></thead><tbody>${w.map((x,i)=>`<tr><td>${M[i]||'#'+(i+1)}</td><td><b>Team ${esc(cname(x.ref))}</b> ${i===0?'<span class="tag t-ok">LIDERANDO LA GUERRA</span>':''}</td><td>${x.n}</td><td><b>${x.pts}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="mu">Aún no hay comunidades en guerra. Entra con el código de un creador para sumar puntos a su Team.</p>'}}
+$('#mtab').onclick=e=>{const b=e.target.closest('button');if(b){MT=b.dataset.m;paintMarcador()}};
+/* ---------- club ---------- */
+function paintClub(){const s=P.settings,fx=s.commMode==='fixed';
+ $('#cMin').textContent='Mínimo '+Number(s.minFollowers).toLocaleString('es-MX')+' seguidores';$('#cReq').textContent=s.clubReq;$('#cHost').textContent=s.hostBenefits;
+ $('#cRanks').innerHTML=[['Academy',0,s.commPct],['Creator Pro',s.rankPro,s.proPct],['Partner Élite',s.rankElite,s.elitePct]].map(r=>`<div class="rk"><h3>${r[0]}</h3><div class="pc">${fx?'$'+esc(s.commFixed):esc(r[2])+'%'}</div><span class="mu sm">por referido pagado</span><p class="sm" style="margin-top:8px">${r[1]?`Desde ${r[1]} jugadores confirmados`:'Nivel inicial'}</p></div>`).join('');
+ const cs=P.creators.slice().sort((a,b)=>(b.refs*5+b.votes)-(a.refs*5+a.votes));
+ $('#cRank').innerHTML=cs.length?cs.map((c,i)=>`<div class="cr ${i===0?'top1':''}"><div class="row" style="align-items:center"><div class="av">${esc(c.name[0].toUpperCase())}</div><div><span class="mu sm">#${i+1} · ${RN[c.rank]}</span><br><strong>${esc(c.name)}</strong></div></div>
+  <div class="row"><span class="plat">${esc(c.platform)}</span>${c.host?'<span class="hostb">👑 HOST OFICIAL</span>':''}</div><div class="mu sm">${c.refs} confirmados · ❤️ ${c.votes}</div>
+  <div class="code"><span>${esc(c.code)}</span><button class="s gh" data-a="copy" data-v="${esc(c.code)}">Copiar</button></div>
+  <div class="row"><a class="btn s gh" target="_blank" rel="noopener" href="${esc(c.url)}">Visitar canal</a><button class="s or" data-a="vote" data-v="${esc(c.code)}">❤️ Apoyar / Votar</button><button class="s" data-a="pass" data-v="${esc(c.code)}">🪪 Ver Pase Oficial</button></div></div>`).join(''):'<p class="mu">Muy pronto verás aquí a los primeros creadores oficiales.</p>'}
+/* ---------- creadores sin código ---------- */
+function fcGenCode(alias){
+ const base=(String(alias||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4))||'MX';
+ let code='';
+ for(let i=0;i<30;i++){code='EB'+base+String(Math.floor(10+Math.random()*90));try{if(!localStorage.getItem('ebCode_'+code))break}catch(e){break}}
+ return code;
+}
+function fcPaint(){
+ const out=$('#fcOut'),form=$('#fcForm');let saved=null;try{saved=JSON.parse(localStorage.getItem('ebMyCreatorCode')||'null')}catch(e){}
+ if(saved&&saved.code&&out){
+  out.hidden=false;if(form)form.hidden=true;
+  out.innerHTML=`<div class="card" style="border-color:#34d39988;background:linear-gradient(160deg,#0f2a2a,#131c2f);margin:0">
+   <small class="mu">TU CÓDIGO DE CREADOR</small>
+   <div class="n ff" style="font-size:38px;color:var(--gr);letter-spacing:2px;margin:6px 0">${esc(saved.code)}</div>
+   <div class="mu sm">Guárdalo. Comparte tu enlace: <b style="color:var(--cy)">?ref=${esc(saved.code)}</b></div>
+   <div class="row" style="margin-top:12px"><button class="s gn" data-a="copy" data-v="${esc(saved.code)}">📋 Copiar código</button>
+   ${P&&P.settings&&P.settings.wa?`<a class="btn s gh" target="_blank" rel="noopener" href="${wl(P.settings.wa,'Hola, soy '+saved.alias+'. Ya tengo mi código de creador: '+saved.code)}">💬 Avisar al organizador</a>`:''}
+   <button class="s gh" id="fc_new">Registrar otro</button></div></div>`;
+  const nb=$('#fc_new');if(nb)nb.onclick=()=>{try{localStorage.removeItem('ebMyCreatorCode')}catch(e){}fcPaint()};
+ }
+}
+if($('#fc_btn')){
+ $('#fc_btn').onclick=async()=>{
+  const er=$('#fc_er'),b=$('#fc_btn');er.textContent='';
+  const alias=$('#fc_name').value.trim(),wa=$('#fc_wa').value.trim();
+  if(alias.length<3)return er.textContent='Escribe tu nombre o alias (mínimo 3 caracteres).';
+  if(!/^\d{10}$/.test(wa))return er.textContent='Tu WhatsApp debe tener 10 dígitos.';
+  b.disabled=true;b.textContent='Generando tu código…';
+  const code=fcGenCode(alias);
+  const rec={alias,wa,code,at:Date.now()};
+  try{localStorage.setItem('ebMyCreatorCode',JSON.stringify(rec));localStorage.setItem('ebCode_'+code,JSON.stringify(rec))}catch(e){}
+  /* aviso al panel del organizador (solicitud de creador, sin requisitos) */
+  try{await fetch('/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'creator',name:alias+' · '+code,platform:'TikTok',url:'https://fornite-club-game.netlify.app/?ref='+code,followers:'0',wa,rank:'',specialty:'',schedule:'',epicCode:false})})}catch(e){}
+  b.disabled=false;b.textContent='DAME MI CÓDIGO DE CREADOR';
+  fcPaint();toast('¡Tu código es '+code+'!');
+ };
+ fcPaint();
+}
+/* ---------- coaches ---------- */
+function paintCoaches(){$('#coDesc').textContent=P.settings.coachesDesc;
+ $('#coList').innerHTML=P.coaches.length?P.coaches.map(c=>`<div class="cr"><strong>${esc(c.name)}</strong><div class="row"><span class="plat">${esc(c.platform)}</span><span class="tag t-ok">Rango ${esc(c.rank)}</span><span class="tag t-w">${esc(c.specialty)}</span></div>${c.schedule?`<div class="mu sm">🕒 ${esc(c.schedule)}</div>`:''}<div class="row"><button class="s gn" data-a="class" data-v="${esc(c.id)}">Solicitar Clase Gratis</button><a class="btn s gh" target="_blank" rel="noopener" href="${esc(c.url)}">Ver canal</a></div></div>`).join(''):'<div class="card"><p class="mu" style="margin:0">Pronto tendremos a los primeros coaches del club.</p></div>'}
+/* ---------- comunidad y muro ---------- */
+function paintComunidad(){const s=P.settings;
+ const T=[['wa',s.lw,'💬','Grupo Oficial de WhatsApp','Códigos de sala y avisos'],['tt',s.tt,'🎵','TikTok','Clips y directos'],['ig',s.ig,'📸','Instagram','Noticias del club'],['dc',s.dc,'🎧','Discord','Charla y equipos'],['yt',s.yt,'▶️','YouTube','Torneos completos']];
+ $('#bento').innerHTML=T.filter(t=>t[1]).map(t=>`<a class="tile ${t[0]}" target="_blank" rel="noopener" href="${esc(t[1])}"><span class="ic">${t[2]}</span><strong>${t[3]}</strong><small>${t[4]}</small></a>`).join('')||'<div class="card" style="grid-column:1/-1"><p class="mu" style="margin:0">Pronto: enlaces oficiales de la comunidad.</p></div>';
+ const cnt=l=>P.strikes.filter(x=>x.level===l).length,T3=[[1,'🟠🔥 Strike 1: En Redención'],[2,'🟣🖤🔥 Strike 2: Última Advertencia'],[3,'💀🖤🔥 Strike 3: Expulsados de por Vida']];
+ $('#wtab').innerHTML=T3.map(t=>`<button data-w="${t[0]}" class="${WT===t[0]?'on':''}">${t[1]} (${cnt(t[0])})</button>`).join('');
+ const ph=lines(s['phr'+WT]);
+ $('#wbody').innerHTML=P.strikes.filter(x=>x.level===WT).map(x=>{if(RP[x.id]==null)RP[x.id]=Math.random();const q=ph.length?ph[Math.floor(RP[x.id]*ph.length)]:'';
+  return `<div class="wall f${WT}"><div><span class="fe">🔥</span>${WT>1?'<span class="fe">🔥</span>':''}${WT>2?'<span class="fe">💀</span>':''}</div><h3>${esc(x.epic)}</h3><div class="mu sm">Motivo: ${esc(x.reason||'—')}</div>
+   <div class="mu sm">${WT===1?(x.active?'Suspendido 1 Torneo':'Sanción cumplida · de vuelta en la arena'):WT===2?(x.active?'Última advertencia · Suspendido 1 Torneo':'Sanción cumplida · bajo vigilancia'):'EXPULSADO DE POR VIDA'}</div>
+   ${x.proof?`<div class="proof">🔗 <a style="color:inherit" target="_blank" rel="noopener" href="${esc(x.proof)}">Ver prueba</a></div>`:''}<p class="quote">“${esc(q)}”</p></div>`}).join('')||'<p class="mu">Nadie en este apartado. ¡Juego limpio!</p>';
+ $('#how').innerHTML=[['🎮 Jugar y cobrar premios',['Aparta tu lugar con tu Epic ID','Paga y manda tu comprobante','Recibe el código de la sala por WhatsApp','Si ganas, te contactamos para entregar tu premio']],['💸 Ganar comisiones',['Únete a Creadores (con o sin seguidores)','Recibe tu Código de Creador','Comparte tu enlace ?ref=TUCODIGO','Cobras por cada jugador confirmado']],['🎓 Coaching gratis',['Entra a Coaches y elige uno','Sigue su canal','Pulsa Solicitar Clase Gratis','Coordina tu horario por WhatsApp']]].map(g=>`<div class="rk" style="text-align:left"><h3>${g[0]}</h3>${g[1].map((x,i)=>`<div class="stp"><b>${i+1}</b><span>${x}</span></div>`).join('')}</div>`).join('');
+ $('#faq').innerHTML=s.faq.split(/\n\s*\n/).map(b=>{const l=lines(b);return l.length>1?`<details><summary>${esc(l[0])}</summary><p>${esc(l.slice(1).join('\n'))}</p></details>`:''}).join('')}
+$('#wtab').onclick=e=>{const b=e.target.closest('button');if(b){WT=+b.dataset.w;paintComunidad()}};
+/* ---------- modales y acciones ---------- */
+function openJoin(t){JT=t;const co=t==='coach';$$('#jtype button').forEach(b=>b.classList.toggle('on',b.dataset.j===t));$('#j_coach').hidden=!co;$('#j_ec').hidden=co;
+ $('#j_fl').textContent=co?'Seguidores (opcional)':'Seguidores aproximados (mínimo '+(P?Number(P.settings.minFollowers).toLocaleString('es-MX'):'1,500')+')';$('#j_er').textContent='';$('#j_ok').textContent='';$('#mjoin').hidden=false}
+$('#jtype').onclick=e=>{const b=e.target.closest('button');if(b)openJoin(b.dataset.j)};
+$('#j_sub').onclick=async()=>{const er=$('#j_er'),b=$('#j_sub');er.textContent='';$('#j_ok').textContent='';
+ const body={type:JT,name:$('#j_name').value,platform:$('#j_plat').value,url:$('#j_url').value.trim(),followers:$('#j_fol').value,wa:$('#j_wa').value.trim(),rank:$('#j_rank').value,specialty:$('#j_spec').value,schedule:$('#j_sch').value,epicCode:$('#j_epic').checked};
+ b.disabled=true;b.textContent='Enviando…';
+ try{const r=await fetch('/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),d=await r.json();
+  if(!r.ok)er.textContent=d.error||'No se pudo enviar.';else{$('#j_ok').textContent='¡Solicitud enviada! Si te aprobamos, te escribimos por WhatsApp.';['j_name','j_url','j_fol','j_wa','j_sch'].forEach(i=>$('#'+i).value='')}}catch(e){er.textContent='Sin conexión. Intenta otra vez.'}
+ b.disabled=false;b.textContent='Enviar solicitud'};
+function openClass(id){const c=P.coaches.find(x=>x.id===id);if(!c)return;const num=c.wa||P.settings.wa;
+ $('#mclassIn').innerHTML=`<h2>Clase gratis con ${esc(c.name)}</h2><div class="stp"><b>1</b><span>Sigue a ${esc(c.name)} en ${esc(c.platform)}:</span></div><a class="btn s gh" target="_blank" rel="noopener" href="${esc(c.url)}">Abrir su canal</a>
+  <label class="chk" style="margin-top:12px"><input type="checkbox" id="cl_ok"><span>Ya sigo a este coach</span></label><label>Tu Epic ID</label><input id="cl_ep" maxlength="30">
+  <div class="stp"><b>2</b><span>Pide tu clase por WhatsApp:</span></div><div class="row"><a class="btn gn" id="cl_go" style="flex:2" target="_blank" rel="noopener" href="#" aria-disabled="true">Abrir WhatsApp</a><button class="gh" data-a="close" style="flex:1">Cerrar</button></div>`;
+ const go=$('#cl_go'),upd=()=>{const ok=$('#cl_ok').checked;go.style.opacity=ok?1:.4;go.style.pointerEvents=ok?'auto':'none';go.href=wl(num,`Hola ${c.name}, soy ${$('#cl_ep').value||'un jugador'}, ya te sigo en ${c.platform}. Quiero solicitar una clase gratis de ${c.specialty}.`)};
+ $('#cl_ok').onchange=upd;$('#cl_ep').oninput=upd;upd();$('#mclass').hidden=false}
+function openPass(code){const c=P.creators.find(x=>x.code===code);if(!c)return;
+ $('#passIn').innerHTML=passHTML({kind:'PASE OFICIAL DE CREADOR',name:c.name,lines:[`<span class="plat">${esc(c.platform)}</span> ${c.host?'<span class="hostb">👑 HOST OFICIAL</span>':''}`,`Rango: <b>${RN[c.rank]}</b>`,`Código: <b style="color:var(--cy)">${esc(c.code)}</b>`,`${c.refs} jugadores confirmados · ❤️ ${c.votes}`]});$('#mpass').hidden=false}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+ if(a==='copy')copy(v);else if(a==='join')openJoin(v);else if(a==='class')openClass(v);else if(a==='pass')openPass(v);else if(a==='cal')addCal();else if(a==='close')t.closest('.modal').hidden=true;
+ else if(a==='vote'){try{const r=await fetch('/api/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:v})}),d=await r.json();toast(r.ok?'¡Gracias por tu apoyo! ❤️':d.error);if(r.ok)load()}catch(x){toast('Sin conexión')}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal').forEach(m=>m.hidden=true)});
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true}));
+/* ---------- arranque ---------- */
+{const b=localStorage.getItem('ebBan');if(b){lockdown(b,'');lookup(b).then(d=>{if(!(d.strike&&d.strike.level===3))unlock()}).catch(()=>{})}}
+route();load();setInterval(()=>{if(!document.hidden)load()},25000);
+</script></body></html>
