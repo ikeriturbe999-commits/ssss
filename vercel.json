@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://fornite-club-game.netlify.app/api/:path*" }
+  ]
+}
